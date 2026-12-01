@@ -268,7 +268,7 @@ services:
     restart: unless-stopped
 
   pulsarr:
-    image: lakker/pulsarr:1.1.2
+    image: lakker/pulsarr:1.2.0
     container_name: pulsarr
     labels:
       - traefik.enable=true
