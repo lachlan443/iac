@@ -95,7 +95,7 @@ services:
       - traefik.http.routers.autobrr.tls=true
       - traefik.http.routers.autobrr.middlewares=auth@file
       - traefik.http.services.autobrr.loadbalancer.server.port=7474
-    image: ghcr.io/autobrr/autobrr:v1.91.1
+    image: ghcr.io/autobrr/autobrr:v1.92.0
     restart: unless-stopped
     networks:
       - media
