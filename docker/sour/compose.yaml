@@ -101,6 +101,25 @@ services:
     volumes:
       - /home/lach/configs/asf:/app/config
       - /home/lach/configs/asf/logs:/app/logs
+    # The image's own check is only `pidof dotnet`. This asks the IPC API
+    # whether the bot is actually logged on to Steam and still running. The
+    # image has no curl, so bash's /dev/tcp makes the request.
+    # HEALTHCHECK_IPC_PASSWORD (the IPCPassword) lives in the .env above.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/1242 &&
+          printf 'GET /Api/Bot/Bockab HTTP/1.0\r\nHost: localhost\r\nAuthentication: %s\r\n\r\n' "$$HEALTHCHECK_IPC_PASSWORD" >&3 &&
+          r=$$(cat <&3) &&
+          grep -q '"IsConnectedAndLoggedOn":true' <<<"$$r" &&
+          grep -q '"KeepRunning":true' <<<"$$r"
+      interval: 1m
+      timeout: 10s
+      start_period: 2m
+      retries: 3
     restart: unless-stopped
     networks:
       - proxy
