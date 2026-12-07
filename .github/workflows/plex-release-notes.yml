@@ -1,0 +1,36 @@
+name: Plex release notes
+
+# Renovate can't fetch Plex release notes (closed source, linuxserver releases
+# are CI stubs), so this posts them from Plex's update API as a comment on
+# Renovate's Plex PRs. See .github/scripts/plex-release-notes.sh.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number of a Renovate Plex PR
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: plex-release-notes-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  notes:
+    name: Post release notes
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'renovate/lscr.io-linuxserver-plex')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Post release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+        run: .github/scripts/plex-release-notes.sh "$PR"

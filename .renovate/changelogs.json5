@@ -49,7 +49,7 @@
       extractVersion: "^(?<version>\\d+\\.\\d+\\.\\d+)$|^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.\\d+$",
     },
     {
-      description: "Plex is closed source; linuxserver releases are CI stubs. Release notes are only on the Plex forum, which Renovate can't fetch, so link it",
+      description: "Plex is closed source; linuxserver releases are CI stubs. Renovate can't fetch the notes, so .github/workflows/plex-release-notes.yml comments them on the PR from Plex's update API; the forum is linked for history",
       matchPackageNames: ["lscr.io/linuxserver/plex"],
       sourceUrl: "https://github.com/linuxserver/docker-plex",
       changelogUrl: "https://forums.plex.tv/t/plex-media-server/30447",
