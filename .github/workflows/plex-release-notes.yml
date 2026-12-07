@@ -1,7 +1,7 @@
 name: Plex release notes
 
 # Renovate can't fetch Plex release notes (closed source, linuxserver releases
-# are CI stubs), so this posts them from Plex's update API as a comment on
+# are CI stubs), so this writes them from Plex's update API into the body of
 # Renovate's Plex PRs. See .github/scripts/plex-release-notes.sh.
 on:
   pull_request:
