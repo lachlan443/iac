@@ -125,7 +125,7 @@ services:
       - proxy
 
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.3
+    image: ghcr.io/pocket-id/pocket-id:v3.0.0
     container_name: pocket-id
     labels:
       - traefik.enable=true
