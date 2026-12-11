@@ -9,7 +9,7 @@ name: paperless
 
 services:
   broker:
-    image: valkey/valkey:9.2.0-alpine
+    image: valkey/valkey:9.2.2-alpine
     container_name: paperless-redis
     volumes:
       - /home/lach/configs/paperless/redis:/data
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
 
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
     container_name: paperless
     labels:
       - traefik.enable=true
