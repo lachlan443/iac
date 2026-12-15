@@ -125,8 +125,10 @@ services:
       - proxy
 
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.3
+    image: ghcr.io/pocket-id/pocket-id:v3.1.0
     container_name: pocket-id
+    # Required since v3: the image runs as 65532 and no longer chowns, so match lach's ownership of the bind mounts
+    user: "1000:1000"
     labels:
       - traefik.enable=true
       - traefik.docker.network=proxy
@@ -140,6 +142,8 @@ services:
       - /home/lach/configs/pocket-id/.env
     volumes:
       - /home/lach/configs/pocket-id:/app/data
+      # Regenerable (GeoLite DB, default avatars), no backup needed; bind mount because a named volume would be owned by 65532
+      - /home/lach/configs/pocket-id-cache:/app/cache
     restart: unless-stopped
     networks:
       - proxy
