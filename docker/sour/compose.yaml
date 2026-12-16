@@ -125,7 +125,7 @@ services:
       - proxy
 
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v3.1.0
+    image: ghcr.io/pocket-id/pocket-id:v3.2.0
     container_name: pocket-id
     # Required since v3: the image runs as 65532 and no longer chowns, so match lach's ownership of the bind mounts
     user: "1000:1000"
