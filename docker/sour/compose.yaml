@@ -210,7 +210,7 @@ services:
       - proxy
 
   ntfy:
-    image: binwiederhier/ntfy:v2.38.3
+    image: binwiederhier/ntfy:v2.39.0
     container_name: ntfy
     labels:
       - traefik.enable=true
