@@ -135,7 +135,7 @@ services:
     restart: unless-stopped
 
   trilium:
-    image: triliumnext/trilium:v0.108.1
+    image: triliumnext/trilium:v0.109.0
     container_name: trilium
     labels:
       - traefik.enable=true
